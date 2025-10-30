@@ -9,14 +9,16 @@
 <body>
     <!-- Шапка сайта -->
     <header>
-        <img src="noski.png" alt="Логотип сайта">
+        <img style="max-width: 50%; height: auto;" src="noski.png" alt="Логотип сайта">
         <nav>
             <ul>
-                <li><a href="index.html">Главная</a></li>
-                <li><a href="contacts.html">Контакты</a></li>
+                <li class="li-header"><a href="index.html">Главная</a></li>
+                <li class="li-header"><a href="contacts.html">Контакты</a></li>
             </ul>
         </nav>
-           <nav class="breadcrumbs" aria-label="breadcrumb">
+           
+    </header>
+<nav class="breadcrumbs" aria-label="breadcrumb">
         <ol>
             <li><a href="#">Раз</a></li>
             <li><a href="#">Два</a></li>
@@ -24,19 +26,170 @@
             <li><a href="#">Четыре</a></li>
         </ol>
     </nav>
-    </header>
-
     <!-- Основное содержимое -->
     <main>
-        <h1 class="italic ash">Добро пожаловать на сайт</h1>
-        <p class="para">Это главная страница нашего веб-сайта с полезной информацией.</p>
-        
-        <h3 class="ash3">Наши преимущества</h3>
-        <h4 class="ash4">Качество и надежность гарантированы</h4>
-        <p class="para">Мы предлагаем только лучшие продукты и услуги.</p>
+        <!-- Hero / top section -->
+        <section class="site-hero">
+            <div class="container">
+                <article class="hero-content">
+                    <h1 class="hero-title">Разработка мобильных приложений и веб‑сервисов</h1>
+                    <p class="hero-lead">Мы создаём мобильные приложения для iOS и Android, которые переносят ваш бизнес в мобильную среду ваших пользователей.</p>
 
-        <h3 class="ash3">О компании</h3>
-        <p class="para">Мы работаем на рынке более 10 лет.</p>
+                    <form class="lead-form" action="#" method="post" aria-label="Request a call">
+                        <label>Номер телефона
+                            <input type="tel" name="phone" placeholder="+7 (___) ___-__-__">
+                        </label>
+                        <label>ФИО
+                            <input type="text" name="name" placeholder="Иван Иванов">
+                        </label>
+                        <button type="submit">Получить консультацию</button>
+                    </form>
+                </article>
+
+                <aside class="hero-media" aria-hidden="false">
+                    <!-- inline SVG placeholder image -->
+                    <svg width="260" height="180" viewBox="0 0 260 180" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Пример изображения">
+                        <rect width="100%" height="100%" fill="#f3fbfb"/>
+                        <text x="50%" y="50%" dominant-baseline="middle" text-anchor="middle" fill="#0a5" font-size="16">Hero Image</text>
+                    </svg>
+                </aside>
+            </div>
+        </section>
+
+        <hr>
+
+        <!-- Full development cycle / features -->
+        <section class="development-cycle">
+            <div class="container">
+                <h2>Полный цикл разработки</h2>
+                <p>Мы используем проверенные технологии для веб- и мобильных проектов.</p>
+                <div class="dev-columns">
+                    <div class="dev-column">
+                        <h3>Веб</h3>
+                        <ul>
+                            <li>PHP / JavaScript / Node.js</li>
+                            <li>React / Vue</li>
+                            <li>Laravel / Express</li>
+                        </ul>
+                    </div>
+                    <div class="dev-column">
+                        <h3>Мобильные</h3>
+                        <ul>
+                            <li>Swift / Kotlin</li>
+                            <li>React Native / Flutter</li>
+                            <li>Тестирование / CI</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <hr>
+
+        <!-- Projects / showcase -->
+        <section class="projects">
+            <div class="container">
+                <h2>Проекты, которыми мы гордимся</h2>
+                <p>Избранные проекты и кейсы.</p>
+                <ul class="projects-list">
+                    <li>
+                        <article class="project-item">
+                            <h3>I-teka</h3>
+                            <p>Приложение для поиска наличия лекарств в аптеках.</p>
+                            <svg width="160" height="100" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Project image"><rect width="100%" height="100%" fill="#eef7f6"/><text x="50%" y="50%" dominant-baseline="middle" text-anchor="middle" fill="#046">Проект</text></svg>
+                        </article>
+                    </li>
+                    <li>
+                        <article class="project-item">
+                            <h3>Другой проект</h3>
+                            <p>Краткое описание другого проекта.</p>
+                            <svg width="160" height="100" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Project image"><rect width="100%" height="100%" fill="#fff6f0"/><text x="50%" y="50%" dominant-baseline="middle" text-anchor="middle" fill="#d55">Проект</text></svg>
+                        </article>
+                    </li>
+                </ul>
+            </div>
+        </section>
+
+        <hr>
+
+        <!-- Call to action / contact -->
+        <section class="cta">
+            <div class="container">
+                <h2>Давайте обсудим ваш проект</h2>
+                <p>Оставьте контакты — мы перезвоним в течение 30 минут.</p>
+                <form class="cta-form" action="#" method="post">
+                    <label>Телефон <input type="tel" name="phone"></label>
+                    <label>Электронная почта <input type="email" name="email"></label>
+                    <button type="submit">Обсудить проект</button>
+                </form>
+            </div>
+        </section>
+
+        <hr>
+
+        <!-- Application Development Stages -->
+        <section class="development-stages">
+            <div class="container">
+                <h2>Этапы разработки приложений</h2>
+                <div class="stages-grid">
+                    <article class="stage">
+                        <h3>Анализ</h3>
+                        <p>Мы изучаем технические требования и бизнес‑цели.</p>
+                    </article>
+                    <article class="stage">
+                        <h3>Дизайн</h3>
+                        <p>Проектируем UI/UX и готовим прототипы.</p>
+                    </article>
+                    <article class="stage">
+                        <h3>Разработка</h3>
+                        <p>Реализация, тестирование и сдача проекта.</p>
+                    </article>
+                    <article class="stage">
+                        <h3>Поддержка</h3>
+                        <p>Послепродажное сопровождение и обновления.</p>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <hr>
+
+        <!-- Team -->
+        <section class="team">
+            <div class="container">
+                <h2>Наша команда</h2>
+                <p>Познакомьтесь с людьми, стоящими за продуктом.</p>
+                <ul class="team-list">
+                    <li>
+                        <figure>
+                            <svg width="120" height="120" xmlns="http://www.w3.org/2000/svg"><rect width="100%" height="100%" fill="#f0f6f7"/><text x="50%" y="50%" dominant-baseline="middle" text-anchor="middle">Avatar</text></svg>
+                            <figcaption>Иван Иванов — Ведущий разработчик</figcaption>
+                        </figure>
+                    </li>
+                    <li>
+                        <figure>
+                            <svg width="120" height="120" xmlns="http://www.w3.org/2000/svg"><rect width="100%" height="100%" fill="#fff5f0"/><text x="50%" y="50%" dominant-baseline="middle" text-anchor="middle">Avatar</text></svg>
+                            <figcaption>Мария Смирнова — Дизайнер</figcaption>
+                        </figure>
+                    </li>
+                </ul>
+            </div>
+        </section>
+
+        <hr>
+
+        <!-- FAQ -->
+        <section class="faq">
+            <div class="container">
+                <h2>Вопросы и ответы</h2>
+                <dl>
+                    <dt>Сколько стоит мобильное приложение?</dt>
+                    <dd>Стоимость зависит от объёма, функционала и выбранных платформ.</dd>
+                    <dt>Сколько времени займёт разработка?</dt>
+                    <dd>Типичные проекты занимают от 1 до 6 месяцев в зависимости от сложности.</dd>
+                </dl>
+            </div>
+        </section>
 
         <hr>
     </main>
