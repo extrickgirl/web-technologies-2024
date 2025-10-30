@@ -2,6 +2,7 @@
 @import "./fonts.css";
 @import "./utils.css";
 
+
 .test {
     color: yellow !important;
 }
@@ -9,3 +10,162 @@
 .test {
     color: red !important;
 }
+p.para {
+    font-size: 16px;
+    line-height: 26px;
+    color: #1F3F68;
+}
+h1.ash {
+    font-size: 64px;
+    color: #1F3F68;
+}
+h2.ash2 {
+    font-weight: 500;
+    font-size: 44px;
+    text-align: center;
+}
+h3.ash3 {
+    font-size: 36px;
+    text-align: center;
+}
+h4.ash4 {
+    font-size: 20px;
+    line-height: 30px;
+    color: #1F3F68;
+}
+.textareavsyakaya {
+    border: 1px solid #356EAD;
+    box-sizing: border-box;
+    border-radius: 10px;
+    opacity: 0.4;
+}
+.knopka {
+    display: inline-block;
+    padding: 20px 56px;
+    background: linear-gradient(90deg, #2979FF 0%, #7C4DFF 50%, #C86CF6 100%);
+    color: #ffffff;
+    font-weight: 800;
+    font-size: 28px;
+    line-height: 32px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    border-radius: 48px;
+    border: none;
+    cursor: pointer;
+    box-shadow: 0 18px 40px rgba(44, 62, 115, 0.18), inset 0 -3px 0 rgba(255,255,255,0.06);
+    transition: transform 180ms cubic-bezier(.2,.9,.3,1), box-shadow 180ms ease, opacity 120ms ease;
+}
+
+.contacts-page .knopka {
+    margin: 28px auto;
+    padding: 26px 40px;
+    font-size: 32px;
+    border-radius: 56px;
+}
+
+.knopka:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 28px 56px rgba(44, 62, 115, 0.22), inset 0 -3px 0 rgba(255,255,255,0.07);
+}
+
+.knopka:active {
+    transform: translateY(0);
+    box-shadow: 0 12px 28px rgba(44, 62, 115, 0.14);
+    opacity: 0.98;
+}
+
+.knopka:focus {
+    outline: 3px solid rgba(124,77,255,0.18);
+    outline-offset: 4px;
+}
+
+@media (max-width: 520px) {
+    .contacts-page .knopka {
+        width: calc(100% - 32px);
+        padding: 18px 20px;
+        font-size: 20px;
+        border-radius: 40px;
+    }
+}
+
+.contacts-page {
+    background-image: url("../img/tandyr.png");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-color: #f8f8f8;
+    min-height: 100vh;
+    color: #FFFFFF;
+}
+
+.site-header {
+    padding: 18px 28px;
+}
+
+.breadcrumbs {
+    background: linear-gradient(180deg, #e8f7f6 0%, #5fb2a6 100%);
+    border-radius: 8px;
+    box-shadow: 0 12px 30px rgba(23,60,70,0.12);
+    overflow: visible;
+    max-width: fit-content;
+    padding-right: 3%;
+}
+
+.breadcrumbs ol {
+    list-style: none;
+    margin: 0;
+    display: flex;
+    align-items: center;
+}   
+
+.breadcrumbs li {
+    position: relative;
+}
+
+.breadcrumbs li + li {
+    margin-left: -20px;
+}
+.breadcrumbs li:nth-child(1) { z-index: 100; }
+.breadcrumbs li:nth-child(1) a::after { z-index: 10; }
+.breadcrumbs li:nth-child(2) { z-index: 90; }
+.breadcrumbs li:nth-child(2) a::after { z-index: 89; }
+.breadcrumbs li:nth-child(3) { z-index: 80; }
+.breadcrumbs li:nth-child(3) a::after { z-index: 79; }
+.breadcrumbs li:nth-child(4) { z-index: 70; }
+.breadcrumbs li:nth-child(4) a::after { z-index: 69; }
+
+
+.breadcrumbs a {
+    position: relative;
+    display: block;
+    padding: 14px 44px 18px 28px;
+    background: linear-gradient(-180deg, #d8f3f1 0%, #2a9a93 100%);
+    color: #042b2a;
+    font-weight: 700;
+    font-size: 28px;
+    line-height: 1;
+    text-decoration: none;
+    border-radius: 56px;
+    border-color: white;
+    box-shadow: 2px 0px 0px 0px rgba(255, 255, 255, 1),
+    5px 0px 0px 0px rgba(0, 0, 0, 1);
+    transition: transform 180ms cubic-bezier(.2,.9,.3,1), box-shadow 180ms ease;
+}
+
+.breadcrumbs a::after {
+    content: "";
+    position: absolute;
+    right: -28px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 56px;
+    height: 56px;
+    background: #ffffff00;
+    border-radius: 50%;
+    z-index: 0;
+}
+
+.breadcrumbs a:hover {
+    transform: translateY(-4px);
+}
+

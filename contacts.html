@@ -1,11 +1,12 @@
-<!DOCTYPE html>
+    <!DOCTYPE html>
 <html lang="ru">
 <head>
+    <link rel="stylesheet" href="src/assets/styles/style.css">
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Контакты</title>
 </head>
-<body>
+<body class="contacts-page">
     <!-- Шапка сайта (скопирована с главной страницы) -->
     <header>
         <img src="shtori.png" alt="Логотип сайта">
@@ -15,48 +16,56 @@
                 <li><a href="contacts.html">Контакты</a></li>
             </ul>
         </nav>
+           <nav class="breadcrumbs" aria-label="breadcrumb">
+        <ol>
+            <li><a href="#">Раз</a></li>
+            <li><a href="#">Два</a></li>
+            <li><a href="#">Три</a></li>
+            <li><a href="#">Четыре</a></li>
+        </ol>
+    </nav>
     </header>
 
     <!-- Основное содержимое -->
     <main>
-        <h2>Contact Us</h2>
+        <h2 class="ash2">Contact Us</h2>
         <p>Свяжитесь с нами.</p>
         
         <img src="contact-image.jpg" alt="Контактное изображение" style="max-width: 350px;">
         
-        <h4>Address</h4>
+        <h4 class="ash4">Address</h4>
         <p>ул. Примерная</p>
         
-        <h4>Phone</h4>
+        <h4 class="ash4">Phone</h4>
         <ul>
             <li>+7 (123) 456-78-90</li>
             <li>+7 (987) 654-32-10</li>
         </ul>
         
-        <h4>Online service</h4>
+        <h4 class="ash4">Online service</h4>
         <ul>
             <li><a href="https://www.example.com">www.example.com</a></li>
             <li><a href="mailto:info@example.com">info@example.com</a></li>
         </ul>
         
-        <h4>Send us message</h4>
+        <h4 class="ash4">Send us message</h4>
         <form>
             <label for="fullName">Full Name</label><br>
-            <input type="text" id="fullName" name="fullName"><br><br>
+            <input class="textareavsyakaya" type="text" id="fullName" name="fullName"><br><br>
             
             <label for="email">Email</label><br>
-            <input type="email" id="email" name="email"><br><br>
+            <input class="textareavsyakaya" type="email" id="email" name="email"><br><br>
             
             <label for="message">Message</label><br>
-            <textarea id="message" name="message" rows="4" cols="50"></textarea><br><br>
-            
-            <button type="submit">Submit</button>
+            <textarea class="textareavsyakaya" id="message" name="message" rows="4" cols="50"></textarea><br><br>
+
+            <button class="knopka" type="submit">Submit</button>
         </form>
     </main>
 
     <!-- Подвал сайта (скопирован с главной страницы) -->
     <footer>
-        <h3>Свяжитесь с нами</h3>
+        <h3 class="ash3">Свяжитесь с нами</h3>
         <p>Мы всегда готовы помочь вам.</p>
         <hr>
         <ul>
