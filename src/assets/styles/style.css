@@ -223,18 +223,12 @@ h4 { font-size: 1rem; font-weight: 600; }
     transform: translateY(-4px);
 }
 
-/* ----------------------------------
-   Styles for semantic sections added in index.html
-   ---------------------------------- */
-
-/* container helper */
 .container {
     max-width: 1100px;
     margin: 0 auto;
     padding: 0 18px;
 }
 
-/* HR between main blocks */
 hr {
     border: none;
     height: 1px;
@@ -242,7 +236,6 @@ hr {
     margin: 34px 0;
 }
 
-/* HERO */
 .site-hero {
     background: linear-gradient(180deg, #f6fffe 0%, #dff6f3 40%, #bfe9e1 100%);
     padding: 36px 0;
@@ -268,18 +261,14 @@ hr {
 
 .hero-media { width:280px; flex:0 0 280px; display:flex; justify-content:center; }
 
-/* DEVELOPMENT CYCLE */
 .development-cycle { padding:26px 0; background:#fff; }
 .dev-columns { display:flex; gap:18px; margin-top:12px; }
 .dev-column { flex:1 1 0; background:linear-gradient(180deg,#fbffff,#eefaf8); border-radius:8px; padding:14px; }
 
-/* PROJECTS */
 .projects { padding:26px 0; background:linear-gradient(180deg,#f9fbfd,#f2f9f8); }
 .projects-list { list-style:none; margin:12px 0 0 0; padding:0; display:flex; gap:16px; }
 .project-item { background:#fff; border-radius:10px; padding:12px; box-shadow:0 8px 20px rgba(3,30,30,0.04); width:220px; }
 .project-item h3{ margin:0 0 6px 0; }
-
-/* CTA */
 .cta { padding:28px 0; background:linear-gradient(90deg,#2366ff,#4aa3ff); color:#fff; border-radius:8px; }
 .cta .container { display:flex; gap:20px; align-items:center; }
 .cta h2{ margin:0 0 8px 0; }
@@ -289,71 +278,99 @@ hr {
 .cta-form input{ padding:8px; border-radius:6px; border:none; }
 .cta-form button{ padding:10px 14px; border-radius:8px; border:none; background:#003e9a; color:#fff; cursor:pointer; }
 
-/* DEVELOPMENT STAGES */
 .development-stages { padding:26px 0; background:#fff; }
 .stages-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:16px; margin-top:12px; }
 .stage { background:linear-gradient(180deg,#fcfffe,#eef7f6); padding:12px; border-radius:8px; }
 
-/* TEAM */
 .team { padding:26px 0; background:linear-gradient(180deg,#f7fbff,#eef6fb); }
 .team-list { list-style:none; display:flex; gap:20px; padding:0; margin:12px 0 0 0; }
 .team-list li { width:150px; }
 .team-list figure { margin:0; text-align:center; }
 .team-list figcaption { margin-top:8px; font-size:14px; }
 
-/* FAQ */
 .faq { padding:26px 0; background:#fff; }
 .faq dl { margin:12px 0 0 0; }
 .faq dt { font-weight:700; margin-top:12px; }
 .faq dd { margin:6px 0 0 12px; }
 
-/* Responsive tweaks */
 @media (max-width:880px){
     .site-hero .container{ flex-direction:column; }
     .cta .container{ flex-direction:column; align-items:stretch; }
     .projects-list{ flex-direction:column; }
 }
 
-/* ---------- Font-weight tuning (Light / Medium / Bold) ---------- */
-/* Navigation: a bit heavier (Medium) for clarity */
 header nav a,
 .site-header nav a,
 .site-header nav ul li a {
     font-family: var(--body-font);
-    font-weight: 600; /* Medium */
+    font-weight: 600;
     font-size: 13px;
     text-transform: uppercase;
     letter-spacing: 0.06em;
     color: #063935;
 }
 
-/* Hero lead should be light */
 .hero-lead {
-    font-weight: 300; /* Light */
+    font-weight: 300;
     font-size: 1.05rem;
 }
 
-/* Navigation breadcrumbs slightly bolder but still readable */
 .breadcrumbs a {
-    font-weight: 700; /* keep bold for pill labels */
+    font-weight: 700;
 }
 
-/* CTA buttons: strong emphasis (Bold/ExtraBold) */
 .lead-form button,
 .cta-form button,
 .knopka {
-    font-weight: 800; /* Extra bold for call-to-action */
+    font-weight: 800;
 }
 
-/* Project titles and stage titles: medium-bold */
 .project-item h3,
 .stage h3,
 .stages-grid .stage h3 {
     font-weight: 700;
 }
 
-/* Small captions and meta info: lighter */
 .muted, .small { font-weight: 300; color: rgba(7,53,52,0.65); }
 
 
 
+.top-image {
+    text-align: center;
+    margin-top: 20px;
+}
+.top-image img {
+    max-width: 40%;
+    height: auto;
+}
+
+
+.site-header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    padding: 15px 0;
+    background: white;
+    z-index: 1000;
+    border-bottom: 1px solid #ccc;
+}
+
+
+.header-offset {
+    height: 40px; 
+}
+
+html, body {
+    height: 100%;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+}
+
+.site-footer {
+    background: #f4f4f4;
+    padding: 20px;
+    text-align: center;
+    border-top: 1px solid #ccc;
+}

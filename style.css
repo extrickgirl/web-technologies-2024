@@ -1,0 +1,208 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Inter', sans-serif;
+}
+
+body {
+    background: #ffffff;
+    color: #0b1f33;
+    overflow-x: hidden;
+}
+
+
+.header {
+    width: 100%;
+    padding: 25px 70px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid #eef3f7;
+}
+
+.header-left {
+    display: flex;
+    align-items: center;
+    gap: 45px;
+}
+
+.logo {
+    font-size: 26px;
+    font-weight: 800;
+    color: #1c4fd8;
+    letter-spacing: -1px;
+}
+
+.header-nav {
+    display: flex;
+    gap: 30px;
+}
+
+.header-nav a {
+    text-decoration: none;
+    color: #122033;
+    font-weight: 500;
+    transition: 0.2s;
+}
+
+.header-nav a:hover {
+    color: #1c4fd8;
+}
+
+.header-right {
+    display: flex;
+    flex-direction: column;
+    text-align: right;
+    gap: 2px;
+}
+
+.header-phone,
+.header-mail {
+    font-size: 14px;
+    color: #0c2f52;
+}
+
+.hero {
+    display: flex;
+    justify-content: space-between;
+    padding: 80px 70px;
+    position: relative;
+}
+
+.hero-left {
+    width: 50%;
+    padding-right: 40px;
+}
+
+.hero-left h1 {
+    font-size: 42px;
+    line-height: 1.25;
+    font-weight: 800;
+    color: #08192b;
+}
+
+.hero-left h1 span {
+    color: #1c4fd8;
+}
+
+.hero-subtext {
+    margin-top: 22px;
+    font-size: 18px;
+    color: #4c5f77;
+    max-width: 500px;
+    line-height: 1.45;
+}
+
+.hero-form {
+    margin-top: 40px;
+    background: #fff;
+    padding: 28px;
+    border-radius: 18px;
+    box-shadow: 0 4px 35px rgba(0, 0, 0, 0.07);
+}
+
+.hero-form h3 {
+    font-size: 18px;
+    font-weight: 600;
+    margin-bottom: 18px;
+}
+
+.form-row {
+    display: flex;
+    gap: 20px;
+    align-items: flex-end;
+}
+
+label {
+    display: flex;
+    flex-direction: column;
+    font-size: 14px;
+    color: #314256;
+    width: 100%;
+}
+
+input {
+    margin-top: 5px;
+    height: 40px;
+    padding: 0 12px;
+    border-radius: 10px;
+    border: 1px solid #cfd9e6;
+    font-size: 15px;
+}
+
+.btn {
+    padding: 12px 22px;
+    background: #1c4fd8;
+    color: #fff;
+    border-radius: 12px;
+    border: none;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: 0.2s;
+}
+
+.btn:hover {
+    background: #163fb1;
+}
+
+
+.hero-right {
+    width: 50%;
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    pointer-events: none;
+}
+.phone-mockup {
+    position: absolute;
+    top: 0;
+    right: 0;
+    transform: rotate(-4deg);
+}
+.phone-1 {
+    transform: rotate(-7deg);
+    right: 10px;
+    top: -20px;
+    z-index: 3;
+}
+
+
+/* ПРАВЫЙ ТЕЛЕФОН (который снизу) */
+.phone-2 {
+    transform: rotate(8deg);
+    right: 160px;
+    top: 120px;
+    z-index: 2;
+    opacity: 0.98;
+}
+@media(max-width: 1000px) {
+    .hero {
+        flex-direction: column;
+    }
+    .hero-left,
+    .hero-right {
+        width: 100%;
+    }
+
+    .phone-mockup,
+    .phone-2 {
+        position: relative;
+        transform: none;
+        right: 0;
+        top: 0;
+        margin-top: 20px;
+    }
+}
+/* ОБЩИЕ НАСТРОЙКИ ТЕЛЕФОНОВ */
+.hero-right .phone {
+    width: 320px;               /* почти как на скрине */
+    height: auto;
+    position: absolute;
+    object-fit: cover;
+    border-radius: 36px;
+    filter: drop-shadow(0 10px 25px rgba(0,0,0,0.15));
+}
