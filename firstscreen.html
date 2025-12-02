@@ -5,70 +5,135 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Разработка мобильных приложений — Thousand</title>
     <link rel="stylesheet" href="style.css">
-
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
 </head>
+
 <body>
 
-    <header class="header">
-        <div class="header-left">
-            <div class="logo">THOUSAND</div>
+<header class="header">
+    <div class="header-left">
+        <div class="logo">THOUSAND</div>
 
-            <nav class="header-nav">
-                <a href="#">Services</a>
-                <a href="#">Media</a>
-                <a href="#">Cases</a>
-                <a href="#">FAQ</a>
-                <a href="#">Contacts</a>
-            </nav>
+        <nav class="header-nav">
+            <a href="#">Services</a>
+            <a href="#">Media</a>
+            <a href="#">Cases</a>
+            <a href="#">FAQ</a>
+            <a href="#">Contacts</a>
+        </nav>
+
+        <div class="burger"><span></span><span></span><span></span></div>
+    </div>
+
+    <div class="header-right">
+        <span class="header-phone">+7 (707) 254 81 47</span>
+        <span class="header-phone">+7 (778) 395 90 26</span>
+        <span class="header-mail">thousanditcompany@gmail.com</span>
+    </div>
+</header>
+
+
+<!-- ====================== HERO SECTION ====================== -->
+
+<section class="hero">
+    <div class="hero-left">
+        <h1>
+            Development of <span>mobile applications</span>
+            and <span>web services</span> of any complexity
+        </h1>
+
+        <p class="hero-subtext">
+            We create mobile applications for iOS, Android that transfer your
+            business to mobile applications of your customers' devices
+        </p>
+
+        <div class="hero-form">
+            <h3>Leave your contacts and we will call you back within 30 minutes</h3>
+
+            <form action="#">
+                <div class="form-row">
+                    <label>Phone number
+                        <input type="tel" placeholder="+7 (___) ___-__-__">
+                    </label>
+
+                    <label>Full name
+                        <input type="text" placeholder="Агадиль">
+                    </label>
+
+                    <button class="btn">Get consultation</button>
+                </div>
+            </form>
         </div>
+    </div>
 
-        <div class="header-right">
-            <span class="header-phone">+7 (707) 254 81 47</span>
-            <span class="header-phone">+7 (778) 395 90 26</span>
-            <span class="header-mail">thousanditcompany@gmail.com</span>
+    <div class="hero-right">
+        <div class="phone-mockup">
+            <img class="phone phone-1" src="img/phone1.png" alt="phone mockup">
+            <img class="phone phone-2" src="img/phone2.png" alt="phone mockup">
         </div>
-    </header>
+    </div>
+</section>
 
+<!-- ====================== SECOND SCREEN ====================== -->
 
-    <section class="hero">
-        <div class="hero-left">
-            <h1>
-                Development of <span>mobile applications</span>
-                and <span>web services</span> of any complexity
-            </h1>
-
-            <p class="hero-subtext">
-                We create mobile applications for iOS, Android that transfer your
-                business to mobile applications of your customers' devices
+<section class="second">
+    <div class="second-left">
+        <h2 class="section-title">Full development cycle</h2>
+        <p class="second-subtitle">We use proven technologies</p>
+        <br>
+        <div class="tech-block">
+            <h3>Web</h3><br>
+            <p>
+                PHP / Javascript / Node.JS / Web Socket / Socket.io / Vue.js / <br>
+                Nuxt / MySQL / Laravel / GO lang / django / Python
             </p>
+        </div><br>
 
-            <div class="hero-form">
-                <h3>Leave your contacts and we will call you back within 30 minutes</h3>
+        <div class="tech-block">
+            <h3>Mobile</h3><br>
+            <p>
+                Swift / Kotlin / Alamofire / Firebase / CoreData / Room / <br>
+                Realm / Coroutine / RxJava / RxSwift / Unit Test / Navigation
+            </p>
+        </div>
+    </div>
 
-                <form action="#">
-                    <div class="form-row">
-                        <label>Phone number
-                            <input type="tel" placeholder="+7 (___) ___-__-__">
-                        </label>
+    <div class="second-right">
+        <ul class="services-list">
+            <li>iOS development <span>›</span></li>
+            <li>Android development <span>›</span></li>
+            <li>Web development <span>›</span></li>
+            <li>UI/UX design <span>›</span></li>
+            <li>Testing <span>›</span></li>
+            <li>Launch <span>›</span></li>
+            <li>IT consulting <span>›</span></li>
+        </ul>
+    </div>
+</section>
 
-                        <label>Full name
-                            <input type="text" placeholder="Агадиль">
-                        </label>
 
-                        <button class="btn">Get consultation</button>
-                    </div>
-                </form>
-            </div>
+
+<footer class="footer">
+    <div class="footer-inner">
+        <div class="footer-block">
+            <h3>Contacts</h3>
+            <p>+7 (778) 395 90 26</p>
+            <p>mail@mail.com</p>
         </div>
 
-        <div class="hero-right">
-            <div class="phone-mockup">
-                <img class="phone phone-1" src="img/phone1.png" alt="phone mockup">
-                <img class="phone phone-2" src="img/phone2.png" alt="phone mockup">
-            </div>
+        <div class="footer-block">
+            <h3>Address</h3>
+            <p>City city, street 90, 1C</p>
         </div>
-    </section>
+
+        <div class="footer-block">
+            <h3>Request</h3>
+            <p>Leave a request</p>
+        </div>
+    </div>
+
+    <div class="footer-bottom">© Thousand IT Company</div>
+</footer>
 
 </body>
 </html>
