@@ -1,0 +1,707 @@
+// Imports
+@import "./global.css";
+@import "./fonts.css";
+@import "./utils.css";
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&family=Merriweather:ital,wght@0,300;0,400;0,700;1,400&display=swap');
+
+// ---------------------------------------------------------
+// VARIABLES
+// ---------------------------------------------------------
+
+:root {
+    --body-font: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+    --heading-font: 'Merriweather', Georgia, 'Times New Roman', serif;
+}
+
+// SCSS Variables
+$body-font: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+$heading-font: 'Merriweather', Georgia, 'Times New Roman', serif;
+
+// Colors
+$primary-dark: #0b2e2d;
+$primary-darker: #073534;
+$primary-green: #0c3b3a;
+$primary-teal: #0a4a48;
+$secondary-teal: #14514f;
+$secondary-green: #1f6b68;
+$color-blue: #1F3F68;
+$color-accent: #356EAD;
+$color-white: #ffffff;
+$muted-text: rgba(7, 53, 52, 0.7);
+$muted-light: rgba(7, 53, 52, 0.65);
+
+// Gradients
+$gradient-primary: linear-gradient(90deg, #2979FF 0%, #7C4DFF 50%, #C86CF6 100%);
+$gradient-cta: linear-gradient(90deg, #2366ff, #4aa3ff);
+$gradient-button-green: linear-gradient(90deg, #3ea99a, #188777);
+$gradient-breadcrumb: linear-gradient(180deg, #e8f7f6 0%, #5fb2a6 100%);
+$gradient-breadcrumb-item: linear-gradient(-180deg, #d8f3f1 0%, #2a9a93 100%);
+
+// Spacing
+$spacing-sm: 8px;
+$spacing-md: 16px;
+$spacing-lg: 24px;
+$spacing-xl: 32px;
+
+// Border radius
+$radius-sm: 6px;
+$radius-md: 8px;
+$radius-lg: 10px;
+$radius-xl: 48px;
+$radius-xxl: 56px;
+
+// Transitions
+$transition-base: 180ms cubic-bezier(.2, .9, .3, 1);
+$transition-shadow: 180ms ease;
+$transition-opacity: 120ms ease;
+
+// ---------------------------------------------------------
+// MIXINS
+// ---------------------------------------------------------
+
+@mixin flex-center {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+@mixin button-hover {
+    transform: translateY(-4px);
+    box-shadow: 0 28px 56px rgba(44, 62, 115, 0.22), inset 0 -3px 0 rgba(255, 255, 255, 0.07);
+}
+
+@mixin button-active {
+    transform: translateY(0);
+    box-shadow: 0 12px 28px rgba(44, 62, 115, 0.14);
+    opacity: 0.98;
+}
+
+// ---------------------------------------------------------
+// GLOBAL STYLES
+// ---------------------------------------------------------
+
+html,
+body {
+    font-family: var(--body-font);
+    font-weight: 400;
+    font-size: 16px;
+    line-height: 1.55;
+    color: $primary-dark;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    height: 100%;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+}
+
+// ---------------------------------------------------------
+// TYPOGRAPHY
+// ---------------------------------------------------------
+
+h1,
+h2,
+h3,
+h4 {
+    font-family: var(--heading-font);
+    color: $primary-darker;
+    margin-top: 0.25em;
+    margin-bottom: 0.5em;
+}
+
+h1 {
+    font-size: 2.5rem;
+    font-weight: 700;
+    
+    &.ash {
+        font-size: 64px;
+        color: $color-blue;
+    }
+}
+
+h2 {
+    font-size: 1.75rem;
+    font-weight: 700;
+    
+    &.ash2 {
+        font-weight: 500;
+        font-size: 44px;
+        text-align: center;
+    }
+}
+
+h3 {
+    font-size: 1.25rem;
+    font-weight: 600;
+    
+    &.ash3 {
+        font-size: 36px;
+        text-align: center;
+    }
+}
+
+h4 {
+    font-size: 1rem;
+    font-weight: 600;
+    
+    &.ash4 {
+        font-size: 20px;
+        line-height: 30px;
+        color: $color-blue;
+    }
+}
+
+p {
+    &.para {
+        font-size: 16px;
+        line-height: 26px;
+        color: $color-blue;
+    }
+}
+
+// Typography variants
+.hero-title {
+    font-family: var(--heading-font);
+    font-weight: 800;
+    font-style: normal;
+    letter-spacing: -0.02em;
+}
+
+.hero-lead {
+    font-weight: 300;
+    font-family: var(--body-font);
+    color: $secondary-teal;
+    font-size: 1.05rem;
+}
+
+.cta h2 {
+    font-family: var(--heading-font);
+    font-weight: 700;
+}
+
+.project-item h3 {
+    font-family: var(--heading-font);
+    font-weight: 700;
+}
+
+.kicker,
+.small-caps {
+    font-family: var(--body-font);
+    font-weight: 600;
+    text-transform: uppercase;
+    font-size: 12px;
+    letter-spacing: 0.08em;
+    color: $primary-teal;
+}
+
+.muted {
+    color: $muted-text;
+}
+
+.italic {
+    font-style: italic;
+}
+
+.muted,
+.small {
+    font-weight: 300;
+    color: $muted-light;
+}
+
+// ---------------------------------------------------------
+// COMPONENTS
+// ---------------------------------------------------------
+
+// Test classes
+.test {
+    color: red !important;
+}
+
+// Textarea
+.textareavsyakaya {
+    border: 1px solid $color-accent;
+    box-sizing: border-box;
+    border-radius: $radius-lg;
+    opacity: 0.4;
+}
+
+// Button
+.knopka {
+    display: inline-block;
+    padding: 20px 56px;
+    background: $gradient-primary;
+    color: $color-white;
+    font-weight: 800;
+    font-size: 28px;
+    line-height: 32px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    border-radius: $radius-xl;
+    border: none;
+    cursor: pointer;
+    box-shadow: 0 18px 40px rgba(44, 62, 115, 0.18), inset 0 -3px 0 rgba(255, 255, 255, 0.06);
+    transition: transform $transition-base, box-shadow $transition-shadow, opacity $transition-opacity;
+    
+    &:hover {
+        @include button-hover;
+    }
+    
+    &:active {
+        @include button-active;
+    }
+    
+    &:focus {
+        outline: 3px solid rgba(124, 77, 255, 0.18);
+        outline-offset: 4px;
+    }
+}
+
+// ---------------------------------------------------------
+// HEADER
+// ---------------------------------------------------------
+
+header {
+    text-align: center;
+    align-content: center;
+    justify-content: center;
+    @include flex-center;
+    
+    nav a {
+        font-family: var(--body-font);
+        font-weight: 600;
+        font-size: 13px;
+        text-transform: uppercase;
+        letter-spacing: 0.06em;
+        color: #063935;
+    }
+}
+
+.site-header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    padding: 15px 0;
+    background: white;
+    z-index: 1000;
+    border-bottom: 1px solid #ccc;
+    
+    nav {
+        a,
+        ul li a {
+            font-family: var(--body-font);
+            font-weight: 600;
+            font-size: 13px;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            color: #063935;
+        }
+    }
+}
+
+.header-offset {
+    height: 40px;
+}
+
+// ---------------------------------------------------------
+// BREADCRUMBS
+// ---------------------------------------------------------
+
+.breadcrumbs {
+    background: $gradient-breadcrumb;
+    border-radius: $radius-md;
+    box-shadow: 0 12px 30px rgba(23, 60, 70, 0.12);
+    overflow: visible;
+    max-width: fit-content;
+    padding-right: 3%;
+    margin-left: 32%;
+    
+    ol {
+        list-style: none;
+        margin: 0;
+        display: flex;
+        align-items: center;
+    }
+    
+    li {
+        position: relative;
+        
+        & + li {
+            margin-left: -20px;
+        }
+        
+        // Z-index cascade
+        @for $i from 1 through 4 {
+            &:nth-child(#{$i}) {
+                z-index: 110 - ($i * 10);
+                
+                a::after {
+                    z-index: 109 - ($i * 10);
+                }
+            }
+        }
+    }
+    
+    a {
+        position: relative;
+        display: block;
+        padding: 14px 44px 18px 28px;
+        background: $gradient-breadcrumb-item;
+        color: #042b2a;
+        font-weight: 700;
+        font-size: 28px;
+        line-height: 1;
+        text-decoration: none;
+        border-radius: $radius-xxl;
+        border-color: white;
+        box-shadow: 2px 0px 0px 0px rgba(255, 255, 255, 1),
+                    5px 0px 0px 0px rgba(0, 0, 0, 1);
+        transition: transform $transition-base, box-shadow $transition-shadow;
+        
+        &::after {
+            content: "";
+            position: absolute;
+            right: -28px;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 56px;
+            height: 56px;
+            background: #ffffff00;
+            border-radius: 50%;
+            z-index: 0;
+        }
+        
+        &:hover {
+            transform: translateY(-4px);
+        }
+    }
+}
+
+// ---------------------------------------------------------
+// LAYOUT
+// ---------------------------------------------------------
+
+.container {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 18px;
+}
+
+hr {
+    border: none;
+    height: 1px;
+    background: linear-gradient(90deg, rgba(0, 0, 0, 0.04), rgba(0, 0, 0, 0.08));
+    margin: 34px 0;
+}
+
+// ---------------------------------------------------------
+// SECTIONS
+// ---------------------------------------------------------
+
+// Hero Section
+.site-hero {
+    background: linear-gradient(180deg, #f6fffe 0%, #dff6f3 40%, #bfe9e1 100%);
+    padding: 36px 0;
+    border-radius: $radius-lg;
+    
+    .container {
+        display: flex;
+        gap: $spacing-lg;
+        align-items: center;
+    }
+}
+
+.hero-content {
+    flex: 1 1 480px;
+}
+
+.hero-title {
+    font-size: 36px;
+    color: $primary-green;
+    margin: 0 0 12px 0;
+}
+
+.hero-lead {
+    color: $secondary-green;
+    margin: 0 0 18px 0;
+}
+
+.hero-media {
+    width: 280px;
+    flex: 0 0 280px;
+    @include flex-center;
+}
+
+// Lead Form
+.lead-form {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    align-items: center;
+    
+    label {
+        display: flex;
+        flex-direction: column;
+        font-size: 13px;
+        color: $primary-darker;
+    }
+    
+    input {
+        padding: 8px 10px;
+        border: 1px solid rgba(5, 50, 48, 0.12);
+        border-radius: $radius-md;
+        background: $color-white;
+    }
+    
+    button {
+        background: $gradient-button-green;
+        color: $color-white;
+        border: none;
+        padding: 10px 16px;
+        border-radius: $radius-md;
+        cursor: pointer;
+        font-weight: 700;
+    }
+}
+
+// Development Cycle
+.development-cycle {
+    padding: 26px 0;
+    background: $color-white;
+}
+
+.dev-columns {
+    display: flex;
+    gap: 18px;
+    margin-top: 12px;
+}
+
+.dev-column {
+    flex: 1 1 0;
+    background: linear-gradient(180deg, #fbffff, #eefaf8);
+    border-radius: $radius-md;
+    padding: 14px;
+}
+
+// Projects
+.projects {
+    padding: 26px 0;
+    background: linear-gradient(180deg, #f9fbfd, #f2f9f8);
+    
+    &-list {
+        list-style: none;
+        margin: 12px 0 0 0;
+        padding: 0;
+        display: flex;
+        gap: $spacing-md;
+    }
+}
+
+.project-item {
+    background: $color-white;
+    border-radius: $radius-lg;
+    padding: 12px;
+    box-shadow: 0 8px 20px rgba(3, 30, 30, 0.04);
+    width: 220px;
+    
+    h3 {
+        margin: 0 0 6px 0;
+        font-weight: 700;
+    }
+}
+
+// CTA Section
+.cta {
+    padding: 28px 0;
+    background: $gradient-cta;
+    color: $color-white;
+    border-radius: $radius-md;
+    
+    .container {
+        display: flex;
+        gap: 20px;
+        align-items: center;
+    }
+    
+    h2 {
+        margin: 0 0 8px 0;
+    }
+    
+    p {
+        margin: 0 0 12px 0;
+    }
+    
+    &-form {
+        display: flex;
+        gap: 10px;
+        align-items: center;
+        
+        label {
+            color: $color-white;
+        }
+        
+        input {
+            padding: 8px;
+            border-radius: $radius-sm;
+            border: none;
+        }
+        
+        button {
+            padding: 10px 14px;
+            border-radius: $radius-md;
+            border: none;
+            background: #003e9a;
+            color: $color-white;
+            cursor: pointer;
+            font-weight: 800;
+        }
+    }
+}
+
+// Development Stages
+.development-stages {
+    padding: 26px 0;
+    background: $color-white;
+}
+
+.stages-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: $spacing-md;
+    margin-top: 12px;
+    
+    .stage {
+        background: linear-gradient(180deg, #fcfffe, #eef7f6);
+        padding: 12px;
+        border-radius: $radius-md;
+        
+        h3 {
+            font-weight: 700;
+        }
+    }
+}
+
+.stage {
+    background: linear-gradient(180deg, #fcfffe, #eef7f6);
+    padding: 12px;
+    border-radius: $radius-md;
+}
+
+// Team
+.team {
+    padding: 26px 0;
+    background: linear-gradient(180deg, #f7fbff, #eef6fb);
+    
+    &-list {
+        list-style: none;
+        display: flex;
+        gap: 20px;
+        padding: 0;
+        margin: 12px 0 0 0;
+        
+        li {
+            width: 150px;
+        }
+        
+        figure {
+            margin: 0;
+            text-align: center;
+        }
+        
+        figcaption {
+            margin-top: 8px;
+            font-size: 14px;
+        }
+    }
+}
+
+// FAQ
+.faq {
+    padding: 26px 0;
+    background: $color-white;
+    
+    dl {
+        margin: 12px 0 0 0;
+    }
+    
+    dt {
+        font-weight: 700;
+        margin-top: 12px;
+    }
+    
+    dd {
+        margin: 6px 0 0 12px;
+    }
+}
+
+// ---------------------------------------------------------
+// PAGES
+// ---------------------------------------------------------
+
+// Contacts Page
+.contacts-page {
+    background-image: url("../img/tandyr.png");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-color: #f8f8f8;
+    min-height: 100vh;
+    color: $color-white;
+    
+    .knopka {
+        margin: 28px auto;
+        padding: 26px 40px;
+        font-size: 32px;
+        border-radius: $radius-xxl;
+    }
+}
+
+// Top Image
+.top-image {
+    text-align: center;
+    margin-top: 20px;
+    
+    img {
+        max-width: 40%;
+        height: auto;
+    }
+}
+
+// ---------------------------------------------------------
+// FOOTER
+// ---------------------------------------------------------
+
+.site-footer {
+    background: #f4f4f4;
+    padding: 20px;
+    text-align: center;
+    border-top: 1px solid #ccc;
+}
+
+// ---------------------------------------------------------
+// RESPONSIVE
+// ---------------------------------------------------------
+
+@media (max-width: 880px) {
+    .site-hero .container {
+        flex-direction: column;
+    }
+    
+    .cta .container {
+        flex-direction: column;
+        align-items: stretch;
+    }
+    
+    .projects-list {
+        flex-direction: column;
+    }
+}
+
+@media (max-width: 520px) {
+    .contacts-page .knopka {
+        width: calc(100% - 32px);
+        padding: 18px 20px;
+        font-size: 20px;
+        border-radius: 40px;
+    }
+}

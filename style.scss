@@ -1,0 +1,513 @@
+// ---------------------------------------------------------
+// VARIABLES
+// ---------------------------------------------------------
+
+$color-primary: #1c4fd8;
+$color-dark: #0b1f33;
+$color-text: #122033;
+$color-muted: #4c5f77;
+$color-border: #cfd9e6;
+$color-bg-light: #f8fbff;
+$color-bg-secondary: #f6f9ff;
+$color-bg-white: #ffffff;
+$color-footer-bg: #0c1a2d;
+$color-burger: #0c2f52;
+$color-border-light: #eef3f7;
+$color-list-border: #e6ecf5;
+
+$font-family: 'Inter', sans-serif;
+
+$padding-desktop: 70px;
+$padding-mobile: 25px;
+
+$border-radius-sm: 10px;
+$border-radius-md: 12px;
+$border-radius-lg: 18px;
+$border-radius-xl: 36px;
+
+$transition-base: 0.2s;
+$transition-ease: 0.2s ease;
+
+// ---------------------------------------------------------
+// MIXINS
+// ---------------------------------------------------------
+
+@mixin flex-center {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+@mixin flex-between {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+@mixin hover-transition($property: all, $duration: $transition-base) {
+    transition: $property $duration;
+}
+
+// ---------------------------------------------------------
+// RESET
+// ---------------------------------------------------------
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: $font-family;
+}
+
+body {
+    background: $color-bg-white;
+    color: $color-dark;
+    overflow-x: hidden;
+}
+
+// ---------------------------------------------------------
+// HEADER
+// ---------------------------------------------------------
+
+.header {
+    width: 100%;
+    padding: 25px $padding-desktop;
+    @include flex-between;
+    border-bottom: 1px solid $color-border-light;
+    
+    &-left {
+        display: flex;
+        align-items: center;
+        gap: 45px;
+    }
+    
+    &-nav {
+        display: flex;
+        gap: 30px;
+        
+        a {
+            text-decoration: none;
+            color: $color-text;
+            font-weight: 500;
+            @include hover-transition;
+            
+            &:hover {
+                color: $color-primary;
+            }
+        }
+    }
+    
+    &-right {
+        display: flex;
+        flex-direction: column;
+        text-align: right;
+        gap: 2px;
+    }
+    
+    &-phone,
+    &-mail {
+        font-size: 14px;
+    }
+}
+
+.logo {
+    font-size: 26px;
+    font-weight: 800;
+    color: $color-primary;
+}
+
+// Burger menu
+.burger {
+    display: none;
+    flex-direction: column;
+    gap: 4px;
+    cursor: pointer;
+    
+    span {
+        width: 22px;
+        height: 2px;
+        background: $color-burger;
+        border-radius: 2px;
+    }
+}
+
+// ---------------------------------------------------------
+// HERO SECTION
+// ---------------------------------------------------------
+
+.hero {
+    display: flex;
+    justify-content: space-between;
+    padding: 80px $padding-desktop;
+    padding-bottom: 120px;
+    margin-top: 30px;
+    position: relative;
+    z-index: 2;
+    overflow: hidden;
+    
+    &-left {
+        width: 50%;
+        padding-right: 40px;
+        
+        h1 {
+            font-size: 42px;
+            line-height: 1.25;
+            font-weight: 800;
+            
+            span {
+                color: $color-primary;
+            }
+        }
+    }
+    
+    &-subtext {
+        margin-top: 22px;
+        font-size: 18px;
+        color: $color-muted;
+        max-width: 500px;
+    }
+    
+    &-form {
+        margin-top: 40px;
+        background: $color-bg-white;
+        padding: 28px;
+        border-radius: $border-radius-lg;
+        box-shadow: 0 4px 35px rgba(0, 0, 0, 0.07);
+        
+        h3 {
+            font-size: 18px;
+            margin-bottom: 18px;
+        }
+    }
+    
+    &-right {
+        width: 50%;
+        @include flex-center;
+        position: relative;
+        height: 650px;
+        
+        .phone {
+            width: 280px;
+            border-radius: $border-radius-xl;
+            filter: drop-shadow(0 10px 25px rgba(0, 0, 0, 0.15));
+            position: absolute;
+        }
+    }
+}
+
+// Phone mockups with animations
+.phone-1 {
+    transform: rotate(-8deg);
+    top: 100px;
+    left: 50px;
+    z-index: 2;
+    width: 280px;
+    animation: float-up-down 6s ease-in-out infinite;
+}
+
+.phone-2 {
+    transform: rotate(8deg);
+    top: 100px;
+    right: 50px;
+    z-index: 1;
+    width: 280px;
+    animation: float-down-up 7s ease-in-out infinite;
+}
+
+// ---------------------------------------------------------
+// ANIMATIONS - Phone Floating Effect
+// ---------------------------------------------------------
+
+@keyframes float-up-down {
+    0%, 100% {
+        transform: rotate(-7deg) translateY(0px);
+    }
+    50% {
+        transform: rotate(-7deg) translateY(-30px);
+    }
+}
+
+@keyframes float-down-up {
+    0%, 100% {
+        transform: rotate(8deg) translateY(0px);
+    }
+    50% {
+        transform: rotate(8deg) translateY(30px);
+    }
+}
+
+// ---------------------------------------------------------
+// FORM ELEMENTS
+// ---------------------------------------------------------
+
+.form-row {
+    display: flex;
+    gap: 20px;
+}
+
+label {
+    display: flex;
+    flex-direction: column;
+    font-size: 14px;
+}
+
+input {
+    margin-top: 5px;
+    height: 40px;
+    padding: 0 12px;
+    border-radius: $border-radius-sm;
+    border: 1px solid $color-border;
+}
+
+.btn {
+    padding: 12px 22px;
+    background: $color-primary;
+    color: $color-bg-white;
+    border-radius: $border-radius-md;
+    border: none;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    white-space: nowrap;
+    @include hover-transition(background);
+    
+    &:hover {
+        background: darken($color-primary, 8%);
+    }
+}
+
+// ---------------------------------------------------------
+// SECOND SECTION
+// ---------------------------------------------------------
+
+.second {
+    padding: 90px $padding-desktop;
+    background: $color-bg-secondary;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 40px;
+    position: relative;
+    z-index: 1;
+    
+    &-left {
+        width: 55%;
+        min-width: 55%;
+    }
+    
+    &-right {
+        width: 35%;
+        min-width: 35%;
+        display: flex;
+        justify-content: center;
+    }
+    
+    &-grid {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 40px;
+        
+        ul {
+            list-style: none;
+            
+            li:first-child {
+                font-weight: 700;
+                margin-bottom: 12px;
+            }
+        }
+    }
+}
+
+.section-title {
+    font-size: 36px;
+    font-weight: 800;
+    margin-bottom: 10px;
+}
+
+.services-list {
+    list-style: none;
+    width: 100%;
+    max-width: 260px;
+    
+    li {
+        cursor: pointer;
+        @include hover-transition;
+        
+        span {
+            font-size: 18px;
+            font-weight: 600;
+            color: $color-primary;
+            margin-left: 10px;
+        }
+    }
+}
+
+// ---------------------------------------------------------
+// FOOTER
+// ---------------------------------------------------------
+
+.footer {
+    background: $color-footer-bg;
+    color: $color-bg-white;
+    padding: 60px $padding-desktop 30px;
+    
+    &-inner {
+        display: flex;
+        justify-content: space-between;
+        margin-bottom: 40px;
+    }
+    
+    &-block {
+        h3 {
+            margin-bottom: 10px;
+            font-size: 18px;
+        }
+    }
+    
+    &-bottom {
+        text-align: center;
+        opacity: 0.7;
+        font-size: 14px;
+    }
+}
+
+// ---------------------------------------------------------
+// RESPONSIVE DESIGN
+// ---------------------------------------------------------
+
+// Tablet (≤1199px)
+@media (max-width: 1199px) {
+    .hero {
+        flex-direction: column;
+        gap: 40px;
+        
+        &-left,
+        &-right {
+            width: 100%;
+        }
+    }
+    
+    .second-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+// Tablet & Desktop adjustments (≤1200px)
+@media (max-width: 1200px) {
+    .second {
+        flex-direction: column;
+        gap: 40px;
+        
+        &-left,
+        &-right {
+            width: 100%;
+        }
+        
+        &-right {
+            justify-content: flex-start;
+        }
+    }
+}
+
+// Mobile (≤768px)
+@media (max-width: 768px) {
+    .second {
+        padding: 60px $padding-mobile;
+    }
+    
+    .services-list {
+        li {
+            font-size: 16px;
+            font-weight: 400;
+            padding: 10px 0;
+            border-bottom: 1px solid $color-list-border;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            cursor: pointer;
+            @include hover-transition;
+            
+            &:hover {
+                color: $color-primary;
+                font-weight: 600;
+                text-decoration: underline;
+            }
+        }
+        
+        span {
+            font-size: 18px;
+            font-weight: 600;
+            color: $color-primary;
+            margin-left: 10px;
+        }
+    }
+    
+    .section-title {
+        font-size: 30px;
+    }
+}
+
+// Mobile (≤767px)
+@media (max-width: 767px) {
+    .header {
+        padding: 20px $padding-mobile;
+        
+        &-nav {
+            display: none;
+        }
+    }
+    
+    .burger {
+        display: flex;
+    }
+    
+    .hero {
+        padding: 40px $padding-mobile;
+        
+        &-left h1 {
+            font-size: 30px;
+        }
+        
+        &-right .phone {
+            position: relative;
+            transform: none;
+            right: 0;
+            left: 0;
+            top: 0;
+            width: 250px;
+            margin: 20px auto 0;
+            animation: none; // Disable animation on mobile
+        }
+    }
+    
+    .phone-1,
+    .phone-2 {
+        animation: none; // Disable animation on mobile
+        display: none; // Hide extra phones on mobile
+    }
+    
+    .phone-1 {
+        display: block; // Show only first phone on mobile
+    }
+    
+    .form-row {
+        flex-direction: column;
+    }
+    
+    .second {
+        padding: 50px $padding-mobile;
+        
+        &-grid {
+            grid-template-columns: 1fr;
+        }
+    }
+    
+    .footer {
+        padding: 40px $padding-mobile;
+        
+        &-inner {
+            flex-direction: column;
+            gap: 25px;
+        }
+    }
+}
