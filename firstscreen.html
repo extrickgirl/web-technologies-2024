@@ -1,34 +1,44 @@
 <!DOCTYPE html>
-<html lang="ru">
+<html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Разработка мобильных приложений — Thousand</title>
+    <title>Development of mobile applications — IT WEBSITE</title>
     <link rel="stylesheet" href="style.css">
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
 </head>
 
 <body>
 
+<!-- ====================== HEADER ====================== -->
 <header class="header">
-    <div class="header-left">
-        <div class="logo">THOUSAND</div>
+    <div class="container-header">
+        <div class="header-left">
+            <div class="logo">IT WEBSITE</div>
 
-        <nav class="header-nav">
-            <a href="#">Services</a>
-            <a href="#">Media</a>
-            <a href="#">Cases</a>
-            <a href="#">FAQ</a>
-            <a href="#">Contacts</a>
-        </nav>
+            <nav class="header-nav">
+                <a href="#services">Services</a>
+                <a href="#media">Media</a>
+                <a href="#cases">Cases</a>
+                <a href="#faq">FAQ</a>
+                <a href="#contacts">Contacts</a>
+            </nav>
+        </div>
 
-        <div class="burger"><span></span><span></span><span></span></div>
-    </div>
+        <div class="header-right">
+            <div class="language-switcher">
+                <span class="lang active">EN</span>
+                <span class="lang-divider">/</span>
+                <span class="lang">RU</span>
+            </div>
+            <button class="btn-header">Get the Book</button>
+        </div>
 
-    <div class="header-right">
-        <span class="header-phone">+7 (707) 254 81 47</span>
-        <span class="header-phone">+7 (778) 395 90 26</span>
-        <span class="header-mail">thousanditcompany@gmail.com</span>
+        <div class="burger">
+            <span></span>
+            <span></span>
+            <span></span>
+        </div>
     </div>
 </header>
 
@@ -74,66 +84,492 @@
     </div>
 </section>
 
-<!-- ====================== SECOND SCREEN ====================== -->
 
-<section class="second">
-    <div class="second-left">
-        <h2 class="section-title">Full development cycle</h2>
-        <p class="second-subtitle">We use proven technologies</p>
-        <br>
-        <div class="tech-block">
-            <h3>Web</h3><br>
-            <p>
-                PHP / Javascript / Node.JS / Web Socket / Socket.io / Vue.js / <br>
-                Nuxt / MySQL / Laravel / GO lang / django / Python
-            </p>
-        </div><br>
 
-        <div class="tech-block">
-            <h3>Mobile</h3><br>
-            <p>
-                Swift / Kotlin / Alamofire / Firebase / CoreData / Room / <br>
-                Realm / Coroutine / RxJava / RxSwift / Unit Test / Navigation
-            </p>
+<!-- ====================== FULL DEVELOPMENT CYCLE ====================== -->
+<section class="development-cycle">
+    <div class="container">
+        <div class="cycle-content">
+            <div class="cycle-left">
+                <h2 class="section-title">Full development cycle</h2>
+                <p class="section-subtitle">We use proven technologies</p>
+                
+                <div class="tech-blocks">
+                    <div class="tech-block">
+                        <h3 class="tech-title">Web</h3>
+                        <p class="tech-description">
+                            PHP / Javascript / Node.JS / Web Socket / Socket.io / Vue.js / 
+                            Nuxt / MySQL / Laravel / GO lang / django / Python
+                        </p>
+                    </div>
+
+                    <div class="tech-block">
+                        <h3 class="tech-title">Mobile</h3>
+                        <p class="tech-description">
+                            Swift / Kotlin / Alamofire / Firebase / CoreData / Room / 
+                            Realm / Coroutine / RxJava / RxSwift / Unit Test / Navigation
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="cycle-right">
+                <ul class="services-list">
+                    <li class="service-item">
+                        <span class="service-name">iOS development</span>
+                        <span class="service-arrow">›</span>
+                    </li>
+                    <li class="service-item">
+                        <span class="service-name">Android development</span>
+                        <span class="service-arrow">›</span>
+                    </li>
+                    <li class="service-item">
+                        <span class="service-name">Web development</span>
+                        <span class="service-arrow">›</span>
+                    </li>
+                    <li class="service-item">
+                        <span class="service-name">UI/UX design</span>
+                        <span class="service-arrow">›</span>
+                    </li>
+                    <li class="service-item">
+                        <span class="service-name">Testing</span>
+                        <span class="service-arrow">›</span>
+                    </li>
+                    <li class="service-item">
+                        <span class="service-name">Launch</span>
+                        <span class="service-arrow">›</span>
+                    </li>
+                    <li class="service-item">
+                        <span class="service-name">IT consulting</span>
+                        <span class="service-arrow">›</span>
+                    </li>
+                </ul>
+            </div>
         </div>
-    </div>
-
-    <div class="second-right">
-        <ul class="services-list">
-            <li>iOS development <span>›</span></li>
-            <li>Android development <span>›</span></li>
-            <li>Web development <span>›</span></li>
-            <li>UI/UX design <span>›</span></li>
-            <li>Testing <span>›</span></li>
-            <li>Launch <span>›</span></li>
-            <li>IT consulting <span>›</span></li>
-        </ul>
     </div>
 </section>
 
-
-
-<footer class="footer">
-    <div class="footer-inner">
-        <div class="footer-block">
-            <h3>Contacts</h3>
-            <p>+7 (778) 395 90 26</p>
-            <p>mail@mail.com</p>
-        </div>
-
-        <div class="footer-block">
-            <h3>Address</h3>
-            <p>City city, street 90, 1C</p>
-        </div>
-
-        <div class="footer-block">
-            <h3>Request</h3>
-            <p>Leave a request</p>
+<!-- ====================== PROJECTS & INDUSTRIES ====================== -->
+<section class="projects-section">
+    <div class="container">
+        <h2 class="section-title">Developed more than <span class="highlight">100 projects</span> in <span class="highlight">15 industries</span></h2>
+        
+        <div class="industries-grid">
+            <div class="industry-item">
+                <div class="industry-icon">📱</div>
+                <span>Social media</span>
+            </div>
+            <div class="industry-item">
+                <div class="industry-icon">🏢</div>
+                <span>Education</span>
+            </div>
+            <div class="industry-item">
+                <div class="industry-icon">🎯</div>
+                <span>AR technology</span>
+            </div>
+            <div class="industry-item">
+                <div class="industry-icon">💼</div>
+                <span>Internet and services</span>
+            </div>
+            <div class="industry-item">
+                <div class="industry-icon">🚗</div>
+                <span>Auto Transport</span>
+            </div>
+            <div class="industry-item">
+                <div class="industry-icon">🎮</div>
+                <span>Games</span>
+            </div>
+            <div class="industry-item">
+                <div class="industry-icon">🏦</div>
+                <span>Bank</span>
+            </div>
+            <div class="industry-item">
+                <div class="industry-icon">🏥</div>
+                <span>Medicine, health</span>
+            </div>
+            <div class="industry-item">
+                <div class="industry-icon">📊</div>
+                <span>Startups</span>
+            </div>
+            <div class="industry-item">
+                <div class="industry-icon">🏗️</div>
+                <span>Construction</span>
+            </div>
+            <div class="industry-item">
+                <div class="industry-icon">🍔</div>
+                <span>Restaurants, food delivery</span>
+            </div>
+            <div class="industry-item">
+                <div class="industry-icon">🛍️</div>
+                <span>E-commerce</span>
+            </div>
+            <div class="industry-item">
+                <div class="industry-icon">🎮</div>
+                <span>Game projects</span>
+            </div>
+            <div class="industry-item">
+                <div class="industry-icon">🏢</div>
+                <span>Marketplace</span>
+            </div>
+            <div class="industry-item">
+                <div class="industry-icon">💻</div>
+                <span>Online services</span>
+            </div>
         </div>
     </div>
+</section>
 
-    <div class="footer-bottom">© Thousand IT Company</div>
+<!-- ====================== PROJECTS WE ARE PROUD OF ====================== -->
+<section class="proud-projects">
+    <div class="container">
+        <h2 class="section-title">Projects we are proud of</h2>
+        <p class="section-subtitle">Check out some of our work, we've participated in the development and support of the listed projects and more</p>
+        
+        <div class="projects-tabs">
+            <button class="tab-btn active">I-teka</button>
+            <button class="tab-btn">Foodman</button>
+            <button class="tab-btn">Tech Bank</button>
+            <button class="tab-btn">Mama</button>
+            <button class="tab-btn">Home Credit Bank</button>
+            <button class="tab-btn">M-Kazen</button>
+            <button class="tab-btn">Eurodom.kz</button>
+            <button class="btn btn-primary-outline">See all our projects</button>
+        </div>
+
+        <div class="project-showcase">
+            <div class="project-info">
+                <h3 class="project-name">I-teka</h3>
+                <p class="project-description">
+                    The development of the mobile application for I-supply, a pharmacy chain. 
+                    The application allows users to search for the desired medicines online, 
+                    place an order, pay for it online, and visit any.
+                </p>
+                
+                <div class="project-tags">
+                    <span class="tag">Business analysiss</span>
+                    <span class="tag">iOS</span>
+                    <span class="tag">Android</span>
+                    <span class="tag">QA</span>
+                    <span class="tag">UI/UX Design</span>
+                </div>
+
+                <div class="project-stats">
+                    <div class="stat-item">
+                        <div class="stat-number">4500+</div>
+                        <div class="stat-label">Downloads</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number">+200 000</div>
+                        <div class="stat-label">Users</div>
+                    </div>
+                </div>
+
+                <div class="app-badges">
+                    <div class="badge-placeholder">App Store</div>
+                    <div class="badge-placeholder">Google Play</div>
+                </div>
+            </div>
+
+            <div class="project-image">
+                <div class="project-phone-placeholder"><img src="img/i-teka.png"></div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ====================== LET'S DISCUSS ====================== -->
+<section class="discuss-section">
+    <div class="container">
+        <div class="discuss-content">
+            <div class="discuss-left">
+                <h2 class="discuss-title">Let's discuss your project</h2>
+                <p class="discuss-text">
+                    Let's talk about creating a mobile application for your business. 
+                    We will answer all questions and provide advice.
+                </p>
+            </div>
+
+            <div class="discuss-right">
+                <form class="discuss-form">
+                    <div class="form-group">
+                        <label for="discuss-phone">What's your number</label>
+                        <input type="tel" id="discuss-phone" placeholder="+7 (___) ___-__-__">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="discuss-name">Name, full name</label>
+                        <input type="text" id="discuss-name" placeholder="Ivan Ivanov">
+                    </div>
+
+                    <button type="submit" class="btn btn-primary">Contact with us</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ====================== APPLICATION DEVELOPMENT STAGES ====================== -->
+<section class="stages-section">
+    <div class="container">
+        <h2 class="section-title">Application Development Stages</h2>
+
+        <div class="stages-grid">
+            <div class="stage-card">
+                <div class="stage-icon">
+                    <svg width="40" height="40" viewBox="0 0 40 40" fill="none">
+                        <rect width="40" height="40" rx="8" fill="#E8F0FE"/>
+                        <path d="M20 13V20L24 22" stroke="#1C4FD8" stroke-width="2" stroke-linecap="round"/>
+                    </svg>
+                </div>
+                <h3 class="stage-title">Analysis</h3>
+                <p class="stage-description">
+                    We can analyze the existing system, find out the business problems 
+                    of the client, as well as discuss the advantages of the required product.
+                </p>
+            </div>
+
+            <div class="stage-card">
+                <div class="stage-icon">
+                    <svg width="40" height="40" viewBox="0 0 40 40" fill="none">
+                        <rect width="40" height="40" rx="8" fill="#E8F0FE"/>
+                        <path d="M13 20H27M13 15H27M13 25H23" stroke="#1C4FD8" stroke-width="2" stroke-linecap="round"/>
+                    </svg>
+                </div>
+                <h3 class="stage-title">Testing</h3>
+                <p class="stage-description">
+                    Our specialists work according to the laws of QA, testing is carried 
+                    out at each of our developed product's development, release and support stages.
+                </p>
+            </div>
+
+            <div class="stage-card">
+                <div class="stage-icon">
+                    <svg width="40" height="40" viewBox="0 0 40 40" fill="none">
+                        <rect width="40" height="40" rx="8" fill="#E8F0FE"/>
+                        <path d="M20 13L15 20H25L20 27" stroke="#1C4FD8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </div>
+                <h3 class="stage-title">Design</h3>
+                <p class="stage-description">
+                    We use only professional designers. We strictly fix the design, 
+                    taking into account the characteristics of the platform and the current design trends.
+                </p>
+            </div>
+
+            <div class="stage-card">
+                <div class="stage-icon">
+                    <svg width="40" height="40" viewBox="0 0 40 40" fill="none">
+                        <rect width="40" height="40" rx="8" fill="#E8F0FE"/>
+                        <path d="M20 13V27M27 20L20 27L13 20" stroke="#1C4FD8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </div>
+                <h3 class="stage-title">Launching</h3>
+                <p class="stage-description">
+                    This stage is not a trivial task, because it is at this stage that you show your application 
+                    to your audience and it is very important to do everything on time.
+                </p>
+            </div>
+
+            <div class="stage-card">
+                <div class="stage-icon">
+                    <svg width="40" height="40" viewBox="0 0 40 40" fill="none">
+                        <rect width="40" height="40" rx="8" fill="#E8F0FE"/>
+                        <path d="M13 20L17 24L27 14" stroke="#1C4FD8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </div>
+                <h3 class="stage-title">Development</h3>
+                <p class="stage-description">
+                    We create an executable application, which work together with backend 
+                    and at the same time are part of a single system.
+                </p>
+            </div>
+
+            <div class="stage-card">
+                <div class="stage-icon">
+                    <svg width="40" height="40" viewBox="0 0 40 40" fill="none">
+                        <rect width="40" height="40" rx="8" fill="#E8F0FE"/>
+                        <path d="M20 13V20M20 24H20.01" stroke="#1C4FD8" stroke-width="2" stroke-linecap="round"/>
+                    </svg>
+                </div>
+                <h3 class="stage-title">Support</h3>
+                <p class="stage-description">
+                    We monitor the operation of the application, update it to the relevant 
+                    OS (for iOS, Android) and API (iOS and API).
+                </p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ====================== OUR TEAM ====================== -->
+<section class="team-section">
+    <div class="container">
+        <div class="team-content">
+            <div class="team-left">
+                <h2 class="section-title"><Our team></h2>
+                <p class="team-description">
+                    Maximus is full-stack programmers company with in-team cracked students, 
+                    testers, and analysts with more.
+                </p>
+
+                <div class="team-stats">
+                    <div class="team-stat">
+                        <div class="team-stat-number">28</div>
+                        <div class="team-stat-label">Employees</div>
+                    </div>
+                    <div class="team-stat">
+                        <div class="team-stat-number">+100</div>
+                        <div class="team-stat-label">Projects</div>
+                    </div>
+                    <div class="team-stat">
+                        <div class="team-stat-number">7 years</div>
+                        <div class="team-stat-label">Experience</div>
+                    </div>
+                </div>
+
+                <p class="team-note">
+                    All the necessary specialists - from designers and testers, to web and 
+                    RubyJs specialists for creation of frontend components and new projects.
+                </p>
+            </div>
+
+            <div class="team-right">
+                <div class="team-image">
+                    <div class="team-placeholder"><img class="team-photo" src="img/team-photo.jpg"></div>
+                    <div class="team-overlay">THOUSAND</div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ====================== GET THE BOOK ====================== -->
+<section class="book-section">
+    <div class="container">
+        <div class="book-content">
+            <div class="book-left">
+                <h2 class="book-title">Get the book for free by leaving your contacts</h2>
+                
+                <form class="book-form">
+                    <div class="form-group">
+                        <label for="book-phone">Phone number</label>
+                        <input type="tel" id="book-phone" placeholder="+7 (___) ___-__-__">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="book-name">Name, full name</label>
+                        <input type="text" id="book-name" placeholder="Ivan Ivanov">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="book-email">Your email address</label>
+                        <input type="email" id="book-email" placeholder="mail@mail.com">
+                    </div>
+
+                    <button type="submit" class="btn btn-primary">Get consultation for free</button>
+                </form>
+            </div>
+
+            <div class="book-right">
+                <div class="book-image">
+                    <img src="img/book-cover.png">
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ====================== FAQ ====================== -->
+<section class="faq-section" id="faq">
+    <div class="container">
+        <h2 class="section-title">FAQ</h2>
+
+        <div class="faq-list">
+            <div class="faq-item">
+                <div class="faq-question">
+                    <span>What is the cost of a mobile application?</span>
+                    <span class="faq-toggle">+</span>
+                </div>
+                <div class="faq-answer">
+                    <p>The cost depends on the complexity of the project, the number of features, and the development time. We provide individual cost estimates after analyzing your requirements.</p>
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question">
+                    <span>How long will development take?</span>
+                    <span class="faq-toggle">+</span>
+                </div>
+                <div class="faq-answer">
+                    <p>Development time varies depending on project complexity. A simple application takes 2-3 months, while a complex one may take 6-12 months.</p>
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question">
+                    <span>Do you provide a guarantee for the mobile application?</span>
+                    <span class="faq-toggle">+</span>
+                </div>
+                <div class="faq-answer">
+                    <p>Yes, we provide warranty support and fix any bugs that appear after launch free of charge for a specified period.</p>
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question">
+                    <span>I still bet that day: do you guarantee confidentiality?</span>
+                    <span class="faq-toggle">+</span>
+                </div>
+                <div class="faq-answer">
+                    <p>Absolutely. We sign an NDA (Non-Disclosure Agreement) before starting work to ensure complete confidentiality of your project.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ====================== FOOTER ====================== -->
+<footer class="footer" id="contacts">
+    <div class="container">
+        <div class="footer-content">
+            <div class="footer-main">
+                <div class="footer-block">
+                    <div class="footer-logo">IT WEBSITE</div>
+                    <p class="footer-text">Development studio</p>
+                </div>
+
+                <div class="footer-block">
+                    <h4 class="footer-title">Contacts</h4>
+                    <p class="footer-link"><a href="tel:+77072548147">+7 707 254 81 47</a></p>
+                    <p class="footer-link"><a href="mailto:mail@mail.com">mail@mail.com</a></p>
+                </div>
+
+                <div class="footer-block">
+                    <h4 class="footer-title">Info</h4>
+                    <p class="footer-link"><a href="#">Privacy Policy</a></p>
+                </div>
+
+                <div class="footer-block">
+                    <h4 class="footer-title">Address</h4>
+                    <p class="footer-text">Almaty, street st, 50</p>
+                </div>
+
+                <div class="footer-block">
+                    <h4 class="footer-title">Social networks</h4>
+                    <div class="social-links">
+                        <a href="#" class="social-link">Instagram</a>
+                        <a href="#" class="social-link">WhatsApp</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <p>© We are maxcomp.kz</p>
+            </div>
+        </div>
+    </div>
 </footer>
 
+<script src="script.js"></script>
 </body>
 </html>
