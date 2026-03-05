@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Конструктор пиццы</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<header>
+  <h1>🍕 Конструктор пиццы</h1>
+  <p>Выберите начинку, размер и добавки — мы посчитаем всё сами</p>
+</header>
+
+<main>
+
+  <!-- 1. вид пиццы -->
+  <div class="card">
+    <h2>🥫 Выберите пиццу</h2>
+    <div class="options-grid" id="stuffing-group">
+      <label class="opt-label" data-key="margherita">
+        <input type="radio" name="stuffing" value="margherita" />
+        <span class="emoji">🧀</span>
+        <span class="opt-name">Маргарита</span>
+        <span class="opt-sub">от 500 ₽ · 300 Ккал</span>
+      </label>
+      <label class="opt-label" data-key="pepperoni">
+        <input type="radio" name="stuffing" value="pepperoni" />
+        <span class="emoji">🌶️</span>
+        <span class="opt-name">Пепперони</span>
+        <span class="opt-sub">от 800 ₽ · 400 Ккал</span>
+      </label>
+      <label class="opt-label" data-key="bavarian">
+        <input type="radio" name="stuffing" value="bavarian" />
+        <span class="emoji">🥩</span>
+        <span class="opt-name">Баварская</span>
+        <span class="opt-sub">от 700 ₽ · 450 Ккал</span>
+      </label>
+    </div>
+  </div>
+
+  <!-- 2. размер -->
+  <div class="card">
+    <h2>📏 Выберите размер</h2>
+    <div class="options-grid" id="size-group">
+      <label class="opt-label" data-key="small">
+        <input type="radio" name="size" value="small" />
+        <span class="emoji">🔵</span>
+        <span class="opt-name">Маленькая</span>
+        <span class="opt-sub">+100 ₽ · +100 Ккал</span>
+      </label>
+      <label class="opt-label" data-key="large">
+        <input type="radio" name="size" value="large" />
+        <span class="emoji">🔴</span>
+        <span class="opt-name">Большая</span>
+        <span class="opt-sub">+200 ₽ · +200 Ккал</span>
+      </label>
+    </div>
+  </div>
+
+  <!-- 3. добавки -->
+  <div class="card">
+    <h2>✨ Дополнительные ингредиенты</h2>
+    <div class="options-grid" id="toppings-group">
+      <label class="opt-label" data-key="mozzarella">
+        <input type="checkbox" name="topping" value="mozzarella" />
+        <span class="emoji">🤍</span>
+        <span class="opt-name">Сливочная моцарелла</span>
+        <span class="opt-sub">+50 ₽ · +20 Ккал</span>
+      </label>
+      <label class="opt-label" data-key="cheesyCrust">
+        <input type="checkbox" name="topping" value="cheesyCrust" />
+        <span class="emoji">🧀</span>
+        <span class="opt-name">Сырный борт</span>
+        <span class="opt-sub">150/300 ₽ · +50 Ккал</span>
+      </label>
+      <label class="opt-label" data-key="cheddarParmesan">
+        <input type="checkbox" name="topping" value="cheddarParmesan" />
+        <span class="emoji">🏔️</span>
+        <span class="opt-name">Чедер и пармезан</span>
+        <span class="opt-sub">150/300 ₽ · +50 Ккал</span>
+      </label>
+    </div>
+  </div>
+
+  <!-- 4. итог -->
+  <div id="summary">
+    <h2>🧾 Ваш заказ</h2>
+    <div id="summary-rows">
+      <div class="summary-row">
+        <span class="label">Пицца</span>
+        <span class="value" id="s-stuffing">—</span>
+      </div>
+      <div class="summary-row">
+        <span class="label">Размер</span>
+        <span class="value" id="s-size">—</span>
+      </div>
+      <div class="summary-row">
+        <span class="label">Добавки</span>
+        <span class="value" id="s-toppings">нет</span>
+      </div>
+    </div>
+    <div class="total-line">
+      <div>
+        <div class="total-label">Итого</div>
+        <div class="total-kcal" id="s-kcal">— Ккал</div>
+      </div>
+      <div class="total-price" id="s-price">— ₽</div>
+    </div>
+    <button id="btn-order" disabled>Выберите пиццу и размер</button>
+  </div>
+
+</main>
+
+<div id="toast">✅ Заказ оформлен!</div>
+
+<script src="pizza.js"></script>
+<script src="app.js" defer></script>
+
+</body>
+</html>
