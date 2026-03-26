@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Конструктор пиццы</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Raleway:wght@400;600;700;800;900&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<div class="app">
+
+  <!-- LEFT -->
+  <div class="left-panel">
+
+    <!-- Pizza choice -->
+    <div>
+      <div class="section-title">Выберите пиццу</div>
+      <div class="pizza-grid" id="pizza-grid">
+        <div class="pizza-card" data-pizza="pepperoni">
+          <div class="pizza-img-wrap">🌶️</div>
+          <span class="pizza-card-name">Пепперони</span>
+        </div>
+        <div class="pizza-card" data-pizza="margherita">
+          <div class="pizza-img-wrap">🧀</div>
+          <span class="pizza-card-name">Маргарита</span>
+        </div>
+        <div class="pizza-card" data-pizza="bavarian">
+          <div class="pizza-img-wrap">🥩</div>
+          <span class="pizza-card-name">Баварская</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Toppings -->
+    <div>
+      <div class="section-title">Добавить по вкусу</div>
+      <div class="topping-grid" id="topping-grid">
+        <div class="topping-card" data-topping="cheesyCrust">
+          <div class="topping-emoji">🧀</div>
+          <div class="topping-name">Сырный бортик</div>
+          <div class="topping-price" id="price-cheesyCrust">150 ₽</div>
+        </div>
+        <div class="topping-card" data-topping="mozzarella">
+          <div class="topping-emoji">🤍</div>
+          <div class="topping-name">Сливочная моцарелла</div>
+          <div class="topping-price">99 ₽</div>
+        </div>
+        <div class="topping-card" data-topping="cheddarParmesan">
+          <div class="topping-emoji">🏔️</div>
+          <div class="topping-name">Чедер и пармезан</div>
+          <div class="topping-price" id="price-cheddarParmesan">150 ₽</div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- RIGHT -->
+  <div class="right-panel">
+    <div class="right-title">
+      Выберите размер
+      <div class="info-icon">ℹ</div>
+    </div>
+
+    <div class="right-size-toggle">
+      <button class="right-size-btn active" data-size="small">Маленькая</button>
+      <button class="right-size-btn" data-size="large">Большая</button>
+    </div>
+
+    <!-- Summary -->
+    <div id="summary-content">
+      <div class="summary-label">Пицца</div>
+      <div class="summary-pizza-row" id="s-pizza">—</div>
+
+      <div class="summary-label" id="toppings-label" style="display:none">Добавки</div>
+      <div id="toppings-list"></div>
+    </div>
+
+    <button class="btn-cart" id="btn-cart" disabled>
+      <div>Добавить в корзину</div>
+      <div class="btn-sub" id="btn-sub">Выберите пиццу</div>
+    </button>
+  </div>
+
+</div>
+
+<div id="toast">✅ Заказ оформлен!</div>
+
+<script src="pizza.js"></script>
+<script src="app.js" defer></script>
+
+</body>
+</html>
