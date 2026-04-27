@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Вход</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=DM+Sans:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+
+</head>
+<body>
+  <div class="auth-wrap">
+    <div class="auth-card">
+      <h1>Todos</h1>
+      <p>Войдите или создайте аккаунт</p>
+
+      <div class="tabs">
+        <button class="tab-btn active" data-tab="login">Вход</button>
+        <button class="tab-btn" data-tab="register">Регистрация</button>
+      </div>
+
+      <div id="form-error" class="form-error"></div>
+
+      <!-- Login -->
+      <div id="tab-login">
+        <div class="field">
+          <label>Email</label>
+          <input type="email" id="login-email" placeholder="you@example.com" />
+        </div>
+        <div class="field">
+          <label>Пароль</label>
+          <input type="password" id="login-password" placeholder="••••••" />
+        </div>
+        <button class="submit-btn" id="login-btn" data-label="Войти">Войти</button>
+      </div>
+
+      <!-- Register -->
+      <div id="tab-register" style="display:none">
+        <div class="row-2">
+          <div class="field">
+            <label>Имя</label>
+            <input type="text" id="reg-name" placeholder="Иван" />
+          </div>
+          <div class="field">
+            <label>Возраст</label>
+            <input type="number" id="reg-age" placeholder="25" min="1" max="120" />
+          </div>
+        </div>
+        <div class="field">
+          <label>Email</label>
+          <input type="email" id="reg-email" placeholder="you@example.com" />
+        </div>
+        <div class="field">
+          <label>Пароль <span style="font-weight:400;text-transform:none">(мин. 6 символов)</span></label>
+          <input type="password" id="reg-password" placeholder="••••••" />
+        </div>
+        <button class="submit-btn" id="reg-btn" data-label="Создать аккаунт">Создать аккаунт</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="api.js"></script>
+  <script>
+    // Tabs
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        document.getElementById('tab-login').style.display = btn.dataset.tab === 'login' ? '' : 'none';
+        document.getElementById('tab-register').style.display = btn.dataset.tab === 'register' ? '' : 'none';
+        hideError();
+      });
+    });
+
+    const errorBox = document.getElementById('form-error');
+    function showError(msg) { errorBox.textContent = msg; errorBox.classList.add('visible'); }
+    function hideError() { errorBox.classList.remove('visible'); }
+    function setLoading(btn, loading) {
+      btn.disabled = loading;
+      btn.textContent = loading ? 'Загрузка...' : btn.dataset.label;
+    }
+
+    document.getElementById('login-btn').addEventListener('click', async () => {
+      hideError();
+      const email = document.getElementById('login-email').value.trim();
+      const password = document.getElementById('login-password').value;
+      if (!email || !password) { showError('Заполните все поля'); return; }
+      const btn = document.getElementById('login-btn');
+      setLoading(btn, true);
+      try {
+        await login({ email, password });
+        window.location.href = 'todos.html';
+      } catch (err) {
+        showError(err.message);
+      } finally {
+        setLoading(btn, false);
+      }
+    });
+
+    document.getElementById('reg-btn').addEventListener('click', async () => {
+      hideError();
+      const name = document.getElementById('reg-name').value.trim();
+      const age = parseInt(document.getElementById('reg-age').value);
+      const email = document.getElementById('reg-email').value.trim();
+      const password = document.getElementById('reg-password').value;
+      if (!name || !age || !email || !password) { showError('Заполните все поля'); return; }
+      if (password.length < 6) { showError('Пароль — минимум 6 символов'); return; }
+      const btn = document.getElementById('reg-btn');
+      setLoading(btn, true);
+      try {
+        await register({ name, age, email, password });
+        window.location.href = 'todos.html';
+      } catch (err) {
+        showError(err.message);
+      } finally {
+        setLoading(btn, false);
+      }
+    });
+
+    refreshSession().then(ok => { if (ok) window.location.href = 'todos.html'; });
+  </script>
+</body>
+</html>

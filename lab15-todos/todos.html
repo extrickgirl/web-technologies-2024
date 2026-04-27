@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Мои задачи</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=DM+Sans:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+
+</head>
+<body>
+  <div class="page-wrap">
+    <div class="page-header">
+      <h1>Мои задачи</h1>
+      <div class="user-info">
+        <span id="user-name"></span>
+        <button class="logout-btn" id="logout-btn">Выйти</button>
+      </div>
+    </div>
+
+    <div id="page-error" class="page-error"></div>
+
+    <div class="add-form">
+      <input
+        type="text"
+        class="add-input"
+        id="new-todo-input"
+        placeholder="Новая задача..."
+        maxlength="200"
+      />
+      <button class="add-btn" id="add-btn" data-label="Добавить">Добавить</button>
+    </div>
+
+    <div id="list-wrap">
+      <div class="loader"><span></span><span></span><span></span></div>
+    </div>
+  </div>
+
+  <script src="api.js"></script>
+  <script>
+    const listWrap = document.getElementById('list-wrap');
+    const pageError = document.getElementById('page-error');
+    const addInput = document.getElementById('new-todo-input');
+    const addBtn = document.getElementById('add-btn');
+
+    function showError(msg) { pageError.textContent = msg; pageError.classList.add('visible'); }
+    function hideError() { pageError.classList.remove('visible'); }
+
+    function setLoading(btn, loading) {
+      btn.disabled = loading;
+      btn.textContent = loading ? '...' : btn.dataset.label;
+    }
+
+    function redirectToLogin() {
+      window.location.href = 'index.html';
+    }
+
+    function handleError(err) {
+      if (err.name === 'AuthError') {
+        redirectToLogin();
+      } else {
+        showError(err.message);
+      }
+    }
+
+    function renderTodos(todos) {
+      if (!todos.length) {
+        listWrap.innerHTML = `
+          <div class="empty-state">
+            <p>Задач пока нет</p>
+            <p>Добавьте первую задачу выше</p>
+          </div>`;
+        return;
+      }
+
+      const ul = document.createElement('ul');
+      ul.className = 'todos-list';
+      todos.forEach(todo => ul.appendChild(createTodoEl(todo)));
+      listWrap.innerHTML = '';
+      listWrap.appendChild(ul);
+    }
+
+    function createTodoEl(todo) {
+      const li = document.createElement('li');
+      li.className = 'todo-item';
+      li.dataset.id = todo.id;
+
+      li.innerHTML = `
+        <input
+          type="checkbox"
+          class="todo-checkbox"
+          ${todo.completed ? 'checked' : ''}
+          aria-label="Отметить выполненным"
+        />
+        <span class="todo-text ${todo.completed ? 'done' : ''}">${escapeHtml(todo.description)}</span>
+        <button class="delete-btn" aria-label="Удалить задачу" title="Удалить">✕</button>
+      `;
+
+      const checkbox = li.querySelector('.todo-checkbox');
+      const text = li.querySelector('.todo-text');
+      const deleteBtn = li.querySelector('.delete-btn');
+
+      checkbox.addEventListener('change', async (e) => {
+        // Сразу откатываем визуальное изменение обратно — ждём сервер
+        const newValue = e.target.checked;
+        checkbox.checked = !newValue; // вернули как было
+        checkbox.classList.add('pending');
+        hideError();
+
+        try {
+          const updated = await updateTodo(todo.id, newValue);
+          // Сервер ответил успехом — теперь обновляем UI
+          todo.completed = updated.completed;
+          checkbox.checked = updated.completed;
+          text.classList.toggle('done', updated.completed);
+        } catch (err) {
+          handleError(err);
+        } finally {
+          checkbox.classList.remove('pending');
+        }
+      });
+
+      deleteBtn.addEventListener('click', async () => {
+        hideError();
+        li.classList.add('is-loading');
+        try {
+          await deleteTodo(todo.id);
+          li.style.transition = 'opacity 0.2s, transform 0.2s';
+          li.style.opacity = '0';
+          li.style.transform = 'translateX(12px)';
+          setTimeout(() => {
+            li.remove();
+            checkEmpty();
+          }, 200);
+        } catch (err) {
+          li.classList.remove('is-loading');
+          handleError(err);
+        }
+      });
+
+      return li;
+    }
+
+    function checkEmpty() {
+      const ul = listWrap.querySelector('.todos-list');
+      if (ul && !ul.children.length) {
+        renderTodos([]);
+      }
+    }
+
+    function escapeHtml(str) {
+      return str
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    async function handleAdd() {
+      const description = addInput.value.trim();
+      if (!description) { addInput.focus(); return; }
+      hideError();
+      setLoading(addBtn, true);
+
+      try {
+        const todo = await addTodo(description);
+        addInput.value = '';
+
+        // Добавляем в начало списка
+        let ul = listWrap.querySelector('.todos-list');
+        if (!ul) {
+          // Была заглушка "нет задач" — создаём список
+          listWrap.innerHTML = '';
+          ul = document.createElement('ul');
+          ul.className = 'todos-list';
+          listWrap.appendChild(ul);
+        }
+        const li = createTodoEl(todo);
+        ul.prepend(li);
+      } catch (err) {
+        handleError(err);
+      } finally {
+        setLoading(addBtn, false);
+      }
+    }
+
+    addBtn.addEventListener('click', handleAdd);
+    addInput.addEventListener('keydown', e => { if (e.key === 'Enter') handleAdd(); });
+
+    document.getElementById('logout-btn').addEventListener('click', async () => {
+      try {
+        await logout();
+      } catch {
+        // logout упал — всё равно редиректим
+      }
+      redirectToLogin();
+    });
+
+    async function init() {
+      // Пробуем обновить токен (актуально при перезагрузке страницы)
+      const ok = await refreshSession();
+      if (!ok) { redirectToLogin(); return; }
+
+      try {
+        const todos = await getTodos();
+        renderTodos(todos);
+      } catch (err) {
+        handleError(err);
+        listWrap.innerHTML = '';
+      }
+    }
+
+    init();
+  </script>
+</body>
+</html>
