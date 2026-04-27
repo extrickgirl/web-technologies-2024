@@ -3,7 +3,7 @@ const BASE_URL = 'http://localhost:8000/api';
 let accessToken = null;
 
 /**
- * Базовый запрос. При 401 пробует обновить токен и повторить запрос.
+ * Базовый запрос. При 401 пробует обновить токен и повторить запрос
  */
 async function request(url, options = {}) {
   const response = await fetch(BASE_URL + url, {
@@ -122,3 +122,4 @@ async function deleteTodo(id) {
   const data = await request(`/todo/${id}`, { method: 'DELETE' });
   return data.data;
 }
+
