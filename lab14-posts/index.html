@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Посты</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=DM+Sans:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header>
+    <h1>Посты</h1>
+    <p>Материалы с JSONPlaceholder API</p>
+  </header>
+  <main id="app"></main>
+
+  <script src="api.js"></script>
+  <script>
+    const app = document.getElementById('app');
+
+    function renderLoader() {
+      app.innerHTML = `<div class="loader"><span></span><span></span><span></span></div>`;
+    }
+
+    function renderError(message) {
+      app.innerHTML = `
+        <div class="error-box">
+          <strong>Ошибка загрузки</strong>
+          ${message}
+          <button class="retry-btn" onclick="init()">Попробовать снова</button>
+        </div>`;
+    }
+
+    function renderPosts(posts) {
+      const grid = document.createElement('div');
+      grid.className = 'posts-grid';
+
+      posts.forEach((post, i) => {
+        const a = document.createElement('a');
+        a.className = 'post-card';
+        a.href = `post.html?id=${post.id}`;
+        a.style.animationDelay = `${i * 30}ms`;
+        a.innerHTML = `
+          <span class="post-num"># ${post.id}</span>
+          <h2 class="post-title">${post.title}</h2>
+          <p class="post-body">${post.body}</p>
+          <span class="post-link">Читать</span>
+        `;
+        grid.appendChild(a);
+      });
+
+      app.innerHTML = '';
+      app.appendChild(grid);
+    }
+
+    async function init() {
+      renderLoader();
+      try {
+        const posts = await getPosts();
+        renderPosts(posts);
+      } catch (err) {
+        renderError(err.message);
+      }
+    }
+
+    init();
+  </script>
+</body>
+</html>

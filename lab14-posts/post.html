@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Пост</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;400i&family=DM+Sans:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="page-post">
+  <nav class="top-bar">
+    <a href="index.html" class="back-link">Все посты</a>
+  </nav>
+  <main id="app"></main>
+
+  <script src="api.js"></script>
+  <script>
+    const app = document.getElementById('app');
+
+    // Получаем id из URL: /post.html?id=1
+    const params = new URLSearchParams(window.location.search);
+    const postId = parseInt(params.get('id'));
+
+    function renderLoader() {
+      app.innerHTML = `<div class="loader"><span></span><span></span><span></span></div>`;
+    }
+
+    function renderError(message, retryFn) {
+      app.innerHTML = `
+        <div class="error-box">
+          <strong>Ошибка загрузки</strong>
+          ${message}
+          <button class="retry-btn">Попробовать снова</button>
+        </div>`;
+      app.querySelector('.retry-btn').addEventListener('click', retryFn);
+    }
+
+    function renderCommentsLoader(container) {
+      container.innerHTML = `<div class="comments-loader"><span>Загрузка комментариев...</span></div>`;
+    }
+
+    function renderCommentsError(container, message) {
+      container.innerHTML = `<p class="comments-error">Не удалось загрузить комментарии: ${message}</p>`;
+    }
+
+    function renderComments(container, comments) {
+      container.innerHTML = '';
+      comments.forEach((c, i) => {
+        const div = document.createElement('div');
+        div.className = 'comment-card';
+        div.style.animationDelay = `${i * 40}ms`;
+        div.innerHTML = `
+          <div class="comment-meta">
+            <span class="comment-name">${c.name}</span>
+            <span class="comment-email">${c.email}</span>
+          </div>
+          <p class="comment-body">${c.body}</p>
+        `;
+        container.appendChild(div);
+      });
+    }
+
+    function renderPost(post) {
+      app.innerHTML = `
+        <article>
+          <div class="post-header">
+            <div class="post-num"># ${post.id}</div>
+            <h1 class="post-title">${post.title}</h1>
+          </div>
+          <p class="post-body-text">${post.body}</p>
+        </article>
+        <section class="comments-section">
+          <h2>Комментарии</h2>
+          <div id="comments-container"></div>
+        </section>
+      `;
+    }
+
+    async function loadComments() {
+      const container = document.getElementById('comments-container');
+      if (!container) return;
+
+      renderCommentsLoader(container);
+      try {
+        const comments = await getComments(postId);
+        renderComments(container, comments);
+      } catch (err) {
+        renderCommentsError(container, err.message);
+      }
+    }
+
+    async function init() {
+      if (!postId || isNaN(postId)) {
+        app.innerHTML = `<div class="error-box"><strong>Неверный ID поста</strong>Проверьте адресную строку.</div>`;
+        return;
+      }
+
+      renderLoader();
+      try {
+        const post = await getPost(postId);
+        renderPost(post);
+        // Загружаем комментарии параллельно, не блокируя отображение поста
+        loadComments();
+      } catch (err) {
+        renderError(err.message, init);
+      }
+    }
+
+    init();
+  </script>
+</body>
+</html>
